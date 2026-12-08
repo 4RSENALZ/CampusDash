@@ -1,0 +1,122 @@
+{
+  "runId": "20261030-201942-7a13",
+  "database": "campus_dash_verify_live_20261030_201942_7a13",
+  "startedAt": "2026-10-30T20:19:42.219687",
+  "passed": false,
+  "checks": [],
+  "environment": {
+    "mysql": "8.0.40",
+    "redis": "7.4",
+    "rocketmq": "5.3.1",
+    "confirmSeconds": 30,
+    "autoSettleSeconds": 45,
+    "scanIntervalMillis": 600000,
+    "defaultRunnerRateLimits": true
+  },
+  "logs": {},
+  "ports": {
+    "redis": 58114,
+    "mq": 58115,
+    "api": 58116
+  },
+  "network": "dash-live-20261030-201942-7a13",
+  "failure": "['bash', 'C:\\\\code\\\\VScode\\\\campus-dash-main\\\\campus-dash-backend\\\\docker\\\\init-mq.sh']: <3>WSL (1993800 - Relay) ERROR: CreateProcessCommon:875: execvpe(/bin/bash) failed: No such file or directory\n",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\code\\VScode\\campus-dash-main\\campus-dash-backend\\scripts\\verify-live-api-mq.py\", line 162, in <module>\n    init=command(['bash',str(root/'docker/init-mq.sh')],env={**os.environ,'BROKER_CONTAINER':prefix+'-broker','NAMESRV':'rmqnamesrv:9876','CLUSTER':'DefaultCluster',\n        'TOPIC':'errand-confirm-timeout','TOPIC_AUTO_SETTLE':'errand-auto-settle','TOPIC_FUND_EVENT':'errand-fund-event','TOPIC_CACHE_EVICT':'errand-cache-evict','GROUP':'dash-timeout-consumer'},timeout=180)\n  File \"C:\\code\\VScode\\campus-dash-main\\campus-dash-backend\\scripts\\verify-live-api-mq.py\", line 29, in command\n    if result.returncode: raise RuntimeError(redact_environment_secrets(str(args)+': '+result.stderr[-3000:]+result.stdout[-3000:]))\n                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: ['bash', 'C:\\\\code\\\\VScode\\\\campus-dash-main\\\\campus-dash-backend\\\\docker\\\\init-mq.sh']: <3>WSL (1993800 - Relay) ERROR: CreateProcessCommon:875: execvpe(/bin/bash) failed: No such file or directory\n\n",
+  "businessPassed": false,
+  "cleanup": {
+    "java": [],
+    "containers": [
+      {
+        "name": "dash-live-20261030-201942-7a13-broker",
+        "kind": "container",
+        "before": {
+          "exists": true,
+          "ownerRunId": "20261030-201942-7a13",
+          "error": null
+        },
+        "removed": true,
+        "logsExitCode": 0,
+        "brokerLogsExitCode": 1,
+        "removal": {
+          "exitCode": 0,
+          "stdout": "dash-live-20261030-201942-7a13-broker\n",
+          "stderr": ""
+        },
+        "after": {
+          "exists": false,
+          "ownerRunId": null,
+          "error": null
+        }
+      },
+      {
+        "name": "dash-live-20261030-201942-7a13-namesrv",
+        "kind": "container",
+        "before": {
+          "exists": true,
+          "ownerRunId": "20261030-201942-7a13",
+          "error": null
+        },
+        "removed": true,
+        "logsExitCode": 0,
+        "brokerLogsExitCode": 0,
+        "removal": {
+          "exitCode": 0,
+          "stdout": "dash-live-20261030-201942-7a13-namesrv\n",
+          "stderr": ""
+        },
+        "after": {
+          "exists": false,
+          "ownerRunId": null,
+          "error": null
+        }
+      },
+      {
+        "name": "dash-live-20261030-201942-7a13-redis",
+        "kind": "container",
+        "before": {
+          "exists": true,
+          "ownerRunId": "20261030-201942-7a13",
+          "error": null
+        },
+        "removed": true,
+        "logsExitCode": 0,
+        "removal": {
+          "exitCode": 0,
+          "stdout": "dash-live-20261030-201942-7a13-redis\n",
+          "stderr": ""
+        },
+        "after": {
+          "exists": false,
+          "ownerRunId": null,
+          "error": null
+        }
+      }
+    ],
+    "network": {
+      "name": "dash-live-20261030-201942-7a13",
+      "kind": "network",
+      "before": {
+        "exists": true,
+        "ownerRunId": "20261030-201942-7a13",
+        "error": null
+      },
+      "removed": true,
+      "removal": {
+        "exitCode": 0,
+        "stdout": "dash-live-20261030-201942-7a13\n",
+        "stderr": ""
+      },
+      "after": {
+        "exists": false,
+        "ownerRunId": null,
+        "error": null
+      }
+    },
+    "errors": [],
+    "passed": true
+  },
+  "processesStopped": true,
+  "containersStopped": true,
+  "networkRemoved": true,
+  "finishedAt": "2026-10-30T20:19:45.558257"
+}

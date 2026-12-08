@@ -1,0 +1,145 @@
+{
+  "runId": "20261030-203512-14e4",
+  "database": "campus_dash_verify_live_20261030_203512_14e4",
+  "startedAt": "2026-10-30T20:35:12.353393",
+  "passed": false,
+  "checks": [],
+  "environment": {
+    "mysql": "8.0.40",
+    "redis": "7.4",
+    "rocketmq": "5.3.1",
+    "confirmSeconds": 30,
+    "autoSettleSeconds": 45,
+    "scanIntervalMillis": 600000,
+    "defaultRunnerRateLimits": true
+  },
+  "logs": {
+    "api": "C:\\code\\VScode\\campus-dash-main\\campus-dash-backend\\verification\\live-api-mq\\20261030-203512-14e4\\api.log",
+    "worker": "C:\\code\\VScode\\campus-dash-main\\campus-dash-backend\\verification\\live-api-mq\\20261030-203512-14e4\\worker.log"
+  },
+  "ports": {
+    "redis": 52910,
+    "mq": 52911,
+    "api": 52912
+  },
+  "network": "dash-live-20261030-203512-14e4",
+  "baselineTotalCents": 200000,
+  "jarSha256": {
+    "api": "09a2a0f7cdd799cf5dd16b52111c43012c81a94deb41a09180b4afb1a09888b8",
+    "worker": "a92b7be068a74638718b75876df923f2371a97b1ac8eb9c4369719546cfc2f6d"
+  },
+  "javaPids": [
+    76380,
+    94944
+  ],
+  "failure": "Java process stopped: 94944",
+  "traceback": "Traceback (most recent call last):\n  File \"C:\\code\\VScode\\campus-dash-main\\campus-dash-backend\\scripts\\verify-live-api-mq.py\", line 182, in <module>\n    until(ready)\n    ~~~~~^^^^^^^\n  File \"C:\\code\\VScode\\campus-dash-main\\campus-dash-backend\\scripts\\verify-live-api-mq.py\", line 41, in until\n    if p.poll() is not None: raise RuntimeError('Java process stopped: '+str(p.pid))\n                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Java process stopped: 94944\n",
+  "businessPassed": false,
+  "cleanup": {
+    "java": [
+      {
+        "pid": 76380,
+        "stopped": true,
+        "exitCode": 1
+      },
+      {
+        "pid": 94944,
+        "stopped": true,
+        "exitCode": 1
+      }
+    ],
+    "containers": [
+      {
+        "name": "dash-live-20261030-203512-14e4-broker",
+        "kind": "container",
+        "before": {
+          "exists": true,
+          "ownerRunId": "20261030-203512-14e4",
+          "error": null
+        },
+        "removed": true,
+        "logsExitCode": 0,
+        "brokerLogsExitCode": 0,
+        "removal": {
+          "exitCode": 0,
+          "stdout": "dash-live-20261030-203512-14e4-broker\n",
+          "stderr": ""
+        },
+        "after": {
+          "exists": false,
+          "ownerRunId": null,
+          "error": null
+        }
+      },
+      {
+        "name": "dash-live-20261030-203512-14e4-namesrv",
+        "kind": "container",
+        "before": {
+          "exists": true,
+          "ownerRunId": "20261030-203512-14e4",
+          "error": null
+        },
+        "removed": true,
+        "logsExitCode": 0,
+        "brokerLogsExitCode": 0,
+        "removal": {
+          "exitCode": 0,
+          "stdout": "dash-live-20261030-203512-14e4-namesrv\n",
+          "stderr": ""
+        },
+        "after": {
+          "exists": false,
+          "ownerRunId": null,
+          "error": null
+        }
+      },
+      {
+        "name": "dash-live-20261030-203512-14e4-redis",
+        "kind": "container",
+        "before": {
+          "exists": true,
+          "ownerRunId": "20261030-203512-14e4",
+          "error": null
+        },
+        "removed": true,
+        "logsExitCode": 0,
+        "removal": {
+          "exitCode": 0,
+          "stdout": "dash-live-20261030-203512-14e4-redis\n",
+          "stderr": ""
+        },
+        "after": {
+          "exists": false,
+          "ownerRunId": null,
+          "error": null
+        }
+      }
+    ],
+    "network": {
+      "name": "dash-live-20261030-203512-14e4",
+      "kind": "network",
+      "before": {
+        "exists": true,
+        "ownerRunId": "20261030-203512-14e4",
+        "error": null
+      },
+      "removed": true,
+      "removal": {
+        "exitCode": 0,
+        "stdout": "dash-live-20261030-203512-14e4\n",
+        "stderr": ""
+      },
+      "after": {
+        "exists": false,
+        "ownerRunId": null,
+        "error": null
+      }
+    },
+    "errors": [],
+    "passed": true
+  },
+  "processesStopped": true,
+  "containersStopped": true,
+  "networkRemoved": true,
+  "finishedAt": "2026-10-30T20:36:33.086800"
+}

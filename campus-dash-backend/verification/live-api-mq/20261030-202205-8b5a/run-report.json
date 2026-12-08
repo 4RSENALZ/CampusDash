@@ -1,0 +1,122 @@
+{
+  "runId": "20261030-202205-8b5a",
+  "database": "campus_dash_verify_live_20261030_202205_8b5a",
+  "startedAt": "2026-10-30T20:22:05.887194",
+  "passed": false,
+  "checks": [],
+  "environment": {
+    "mysql": "8.0.40",
+    "redis": "7.4",
+    "rocketmq": "5.3.1",
+    "confirmSeconds": 30,
+    "autoSettleSeconds": 45,
+    "scanIntervalMillis": 600000,
+    "defaultRunnerRateLimits": true
+  },
+  "logs": {},
+  "ports": {
+    "redis": 58898,
+    "mq": 58899,
+    "api": 58900
+  },
+  "network": "dash-live-20261030-202205-8b5a",
+  "failure": "'NoneType' object is not subscriptable",
+  "traceback": "Traceback (most recent call last):\n  File \"scripts/verify-live-api-mq.py\", line 162, in <module>\n    init=command(['bash',str(root/'docker/init-mq.sh')],env={**os.environ,'BROKER_CONTAINER':prefix+'-broker','NAMESRV':'rmqnamesrv:9876','CLUSTER':'DefaultCluster',\n        'TOPIC':'errand-confirm-timeout','TOPIC_AUTO_SETTLE':'errand-auto-settle','TOPIC_FUND_EVENT':'errand-fund-event','TOPIC_CACHE_EVICT':'errand-cache-evict','GROUP':'dash-timeout-consumer'},timeout=180)\n  File \"scripts/verify-live-api-mq.py\", line 29, in command\n    if result.returncode: raise RuntimeError(redact_environment_secrets(str(args)+': '+result.stderr[-3000:]+result.stdout[-3000:]))\n                                                                                       ~~~~~~~~~~~~~^^^^^^^^\nTypeError: 'NoneType' object is not subscriptable\n",
+  "businessPassed": false,
+  "cleanup": {
+    "java": [],
+    "containers": [
+      {
+        "name": "dash-live-20261030-202205-8b5a-broker",
+        "kind": "container",
+        "before": {
+          "exists": true,
+          "ownerRunId": "20261030-202205-8b5a",
+          "error": null
+        },
+        "removed": true,
+        "logsExitCode": 0,
+        "brokerLogsExitCode": 0,
+        "removal": {
+          "exitCode": 0,
+          "stdout": "dash-live-20261030-202205-8b5a-broker\n",
+          "stderr": ""
+        },
+        "after": {
+          "exists": false,
+          "ownerRunId": null,
+          "error": null
+        }
+      },
+      {
+        "name": "dash-live-20261030-202205-8b5a-namesrv",
+        "kind": "container",
+        "before": {
+          "exists": true,
+          "ownerRunId": "20261030-202205-8b5a",
+          "error": null
+        },
+        "removed": true,
+        "logsExitCode": 0,
+        "brokerLogsExitCode": 0,
+        "removal": {
+          "exitCode": 0,
+          "stdout": "dash-live-20261030-202205-8b5a-namesrv\n",
+          "stderr": ""
+        },
+        "after": {
+          "exists": false,
+          "ownerRunId": null,
+          "error": null
+        }
+      },
+      {
+        "name": "dash-live-20261030-202205-8b5a-redis",
+        "kind": "container",
+        "before": {
+          "exists": true,
+          "ownerRunId": "20261030-202205-8b5a",
+          "error": null
+        },
+        "removed": true,
+        "logsExitCode": 0,
+        "removal": {
+          "exitCode": 0,
+          "stdout": "dash-live-20261030-202205-8b5a-redis\n",
+          "stderr": ""
+        },
+        "after": {
+          "exists": false,
+          "ownerRunId": null,
+          "error": null
+        }
+      }
+    ],
+    "network": {
+      "name": "dash-live-20261030-202205-8b5a",
+      "kind": "network",
+      "before": {
+        "exists": true,
+        "ownerRunId": "20261030-202205-8b5a",
+        "error": null
+      },
+      "removed": true,
+      "removal": {
+        "exitCode": 0,
+        "stdout": "dash-live-20261030-202205-8b5a\n",
+        "stderr": ""
+      },
+      "after": {
+        "exists": false,
+        "ownerRunId": null,
+        "error": null
+      }
+    },
+    "errors": [],
+    "passed": true
+  },
+  "processesStopped": true,
+  "containersStopped": true,
+  "networkRemoved": true,
+  "finishedAt": "2026-10-30T20:23:39.125707"
+}
